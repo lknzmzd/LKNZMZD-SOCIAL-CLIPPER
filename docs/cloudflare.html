@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deploy Social Clipper · Cloudflare Pages</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f8f4;font:16px/1.6 system-ui,Arial,sans-serif;color:#242728}main{max-width:895px;margin:auto;padding:45px 22px 65px}
+header,section{background:white;border:1px solid #e6e5df;border-radius:20px;margin-bottom:18px;padding:clamp(23px,4vw,46px)}
+header{background:#242827;color:white}header p{color:#f4efe4}small{color:#ff966a;letter-spacing:2px;font-weight:650}h1{font-size:clamp(32px,5vw,51px);line-height:1.04;letter-spacing:-.05em;margin:22px 0}h2{font-size:25px;letter-spacing:-.035em;margin:0 0 15px;line-height:1.25}h3{font-size:17px}p,li{color:#4b5051}li{margin:8px 0}ol,ul{padding-left:22px}a{color:#ad4116;overflow-wrap:anywhere}header a{background:#fc6327;color:white;font-size:14px;padding:10px 15px;border-radius:9px;display:inline-block;font-weight:640;margin:5px 8px 0 0;text-decoration:none}header a+a{background:#464b4a}table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #e9e9e4;vertical-align:top}th{width:40%;font-weight:550}code{background:#f1f1ee;font-size:.92em;overflow-wrap:anywhere;padding:3px 4px;border-radius:4px}aside{background:#fff1df;padding:14px 18px;font-size:15px;border-radius:12px;margin:20px 0 0}b.num{display:inline-block;color:#d95017;margin-right:8px;font-size:18px}footer{font-size:14px;padding:12px;line-height:2}footer a{margin-right:16px}
+@media print{body{background:white;font-size:11pt}main{padding:0}header,section{padding:16px;break-inside:avoid}header,header p,small,header a{color:black;background:white}header a{padding:0}}
+</style></head><body><main>
+<header><small>LKNZMZD &nbsp; / &nbsp; SOCIAL CLIPPER 1.1.0</small><h1>Deploy with Cloudflare Pages</h1>
+<p>Connect the GitHub repository once. Cloudflare can then build the public website and matching Chrome download after each push to main.</p>
+<a href="https://dash.cloudflare.com/?to=/:account/workers-and-pages">Open Cloudflare ↗</a><a href="https://github.com/lknzmzd/LKNZMZD-SOCIAL-CLIPPER">View repository ↗</a></header>
+<section><h2><b class="num">01</b> Connect GitHub</h2>
+<ol><li>Sign in to Cloudflare and select the account that should own the site. Open <strong>Workers &amp; Pages</strong> and choose <strong>Create application</strong>.</li>
+<li>Choose the link to continue to <strong>Pages</strong>, then <strong>Import an existing Git repository</strong>. Select GitHub.</li>
+<li>When GitHub asks for access, choose only <code>lknzmzd/LKNZMZD-SOCIAL-CLIPPER</code>. Select the repository in Cloudflare and start setup.</li></ol>
+<aside>Keep the private Social Manager application on its existing server. The public website needs no Manager login details, API tokens or database.</aside></section>
+<section><h2><b class="num">02</b> Configure the build</h2>
+<table><tr><th>Project name</th><td><code>lknzmzd-social-clipper</code></td></tr>
+<tr><th>Production branch</th><td><code>main</code></td></tr><tr><th>Framework preset</th><td>None</td></tr>
+<tr><th>Root directory</th><td>Leave at repository root</td></tr><tr><th>Build command</th><td><code>python3 scripts/build.py</code></td></tr>
+<tr><th>Build output directory</th><td><code>dist</code></td></tr><tr><th>Variables and secrets</th><td>Leave empty</td></tr></table>
+<p>Choose <strong>Save and Deploy</strong>. Wait for a successful production build and open the URL Cloudflare displays. The build creates the site, header rules and extension ZIP together.</p>
+<h3>Using the supplied ZIP instead</h3><p>The Cloudflare ZIP is already built. It can be uploaded to a separate Direct Upload project. Use the Git route above for automatic builds. Direct Upload projects cannot be converted to Git integration in place.</p></section>
+<section><h2><b class="num">03</b> Check the address</h2>
+<p>The website works on any host. The extension recognizes these two production addresses for its connection buttons.</p>
+<ul><li><code>https://lknzmzd-social-clipper.pages.dev</code></li><li><code>https://clipper.lknzmzd.com</code> as an optional custom domain</li></ul>
+<p>If Cloudflare assigns a different project URL, replace the Pages hostname under <code>content_scripts</code> in <code>extensions/chrome/manifest.json</code> and the matching expectation in <code>tests/core.test.cjs</code>. Commit and deploy, then reinstall the newly built ZIP in the same folder. Never allow every Pages subdomain.</p>
+<p>For a custom domain, use <strong>Pages project → Custom domains → Set up a domain</strong>. Follow Cloudflare’s verification steps for a hostname you control. Leave the existing Social Manager hostname unchanged. Choose one canonical portal address before saving real entries because web storage is tied to the origin.</p></section>
+<section><h2><b class="num">04</b> Verify the complete flow</h2>
+<ol><li>Open the production address. Select <strong>Open workspace</strong>, add an idea and save a dated draft. Reload and verify the draft under Calendar.</li><li>Choose <strong>Get extension</strong>. Download the Chrome ZIP, extract it, and open <code>chrome://extensions</code>. Enable Developer mode and select <strong>Load unpacked</strong>. Choose the folder containing the manifest. To update an earlier unpacked installation, replace its files in the same folder and use Reload.</li>
+<li>Refresh the production page. Select <strong>Check connection</strong> and verify that the extension responds. The extension library and web library are separate.</li><li>Choose <strong>Social Manager</strong>. Select your Manager address. Sign in on that site and return to the extension to connect. Confirm the destination account and use a dry-run account for the first transfer.</li><li>In the web workspace, open a draft and select <strong>Send to Manager → Review in extension</strong>. Check the text and date in the extension, then use <strong>Send to Manager</strong> and confirm. Verify the draft number and editorial topic on the server. No automatic publishing occurs.</li></ol></section>
+<section><h2><b class="num">05</b> Troubleshooting and rollback</h2>
+<p><strong>No repository shown.</strong> In GitHub, check the Cloudflare GitHub App’s repository selection and return to setup.</p>
+<p><strong>Page missing.</strong> Check the output directory is <code>dist</code> and the build log ends with the website and Chrome ZIP being built.</p>
+<p><strong>Connection missing.</strong> Verify the exact hostname, extension version and Chrome site permissions. Reload the extension and refresh the tab. Preview branches and offline copies have no production bridge.</p>
+<p><strong>Transfer interrupted.</strong> Inspect Manager before retrying. The draft and date are saved separately. A conflicting date needs another available day. Original Manager 1.5.1 stores clips as reference drafts and dates in the editorial planner.</p>
+<p><strong>Roll back.</strong> In production Deployments, choose a previous successful release and select its rollback action. Revert the corresponding Git change before the next deployment. An installed extension must be reloaded separately from the previous package. Browser data and Manager entries are independent of site deployment.</p></section>
+<footer>Cloudflare references<br><a href="https://developers.cloudflare.com/pages/get-started/git-integration/">Git integration</a><a href="https://developers.cloudflare.com/pages/configuration/build-image/">Build environment</a><a href="https://developers.cloudflare.com/pages/configuration/headers/">HTTP headers</a><a href="https://developers.cloudflare.com/pages/configuration/custom-domains/">Custom domains</a><a href="https://developers.cloudflare.com/pages/get-started/direct-upload/">Direct Upload</a><a href="https://developers.cloudflare.com/pages/configuration/rollbacks/">Rollback</a></footer>
+</main></body></html>

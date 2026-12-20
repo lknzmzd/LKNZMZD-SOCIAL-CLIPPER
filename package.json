@@ -1,0 +1,17 @@
+{
+  "name": "lknzmzd-social-clipper",
+  "private": true,
+  "version": "1.1.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "demo": "node scripts/demo.cjs",
+    "test": "node --test tests/core.test.cjs tests/portal.test.cjs",
+    "test:ui": "node scripts/demo.cjs && node tests/ui.cjs",
+    "test:chrome": "node tests/chrome.cjs",
+    "package": "python3 scripts/build.py --package",
+    "build": "python3 scripts/build.py",
+    "test:web": "python3 scripts/build.py && node tests/web.cjs"
+  }
+}

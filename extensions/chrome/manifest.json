@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "LKNZMZD Social Clipper",
+  "short_name": "Social Clipper",
+  "version": "1.1.0",
+  "minimum_chrome_version": "120",
+  "description": "Clip pages, highlights and ideas into Social Manager, prepare LinkedIn drafts and plan editorial dates.",
+  "icons": {
+    "16": "assets/icon16.png",
+    "32": "assets/icon32.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  },
+  "action": {
+    "default_title": "Clip this page",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "options_ui": {
+    "page": "index.html",
+    "open_in_tab": true
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "contextMenus",
+    "storage"
+  ],
+  "optional_host_permissions": [
+    "https://social.lknzmzd.com/*",
+    "http://127.0.0.1/*"
+  ],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      }
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'; img-src 'self' data:; connect-src 'none'; form-action 'none'; font-src 'self'"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://lknzmzd-social-clipper.pages.dev/*",
+        "https://clipper.lknzmzd.com/*"
+      ],
+      "js": [
+        "portal.js"
+      ],
+      "run_at": "document_end",
+      "all_frames": false
+    }
+  ]
+}

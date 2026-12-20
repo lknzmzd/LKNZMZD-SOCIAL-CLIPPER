@@ -12,3 +12,5 @@ __pycache__/
 *.pyc
 test-results/
 playwright-report/
+artifacts/
+demo.html
