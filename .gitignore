@@ -1,0 +1,14 @@
+node_modules/
+.wrangler/
+dist/
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+.DS_Store
+*.pem
+*.key
+__pycache__/
+*.pyc
+test-results/
+playwright-report/
