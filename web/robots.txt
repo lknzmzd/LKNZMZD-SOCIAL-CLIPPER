@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://clipper.lknzmzd.com/sitemap.xml
